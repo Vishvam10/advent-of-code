@@ -1,0 +1,4 @@
+*.out
+*.txt
+!CMakeLists.txt
+2025/
