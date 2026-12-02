@@ -1,25 +1,24 @@
-import sys
 from collections import Counter
 
 
-def main() :
-    inp = list(map(int, sys.stdin.read().split()))
-    ans, n = 1, 3
-    mp = Counter(inp)
-
-    # Part 1
-    for k, v in mp.most_common(n) :
-        ans *= k
-    print(ans)
-
-    # Part 2
+def part1(inp) :
     ans = 1
-    for k, v in mp.most_common()[:-n-1:-1] :
-        print(k, v)
+    mp = Counter(inp)
+    for k, v in mp.most_common(3):
         ans *= k
-    print(ans)
+    print("ans : ", ans)
 
 
+def part2(inp):
+    mp = Counter(inp)
+    ans = 1
+    for k, _ in mp.most_common()[:-2:-1]:
+        ans *= k
+    print("ans : ", ans)
 
-if __name__ == "__main__" :
-    main()
+
+if __name__ == "__main__":
+    with open("in.txt", "r") as f:
+        inp = list(map(int, f.read().split()))
+
+    part2(inp)
